@@ -33,6 +33,7 @@ int parse_entrada(char *entrada, char *vetorParsen[]){
 int main(int argc, char *argv[]) {
 
     processos processos[100];
+    int contadorTasks = 0;
 
     if(argc > 2){
         printf("Erro! Número de argumentos inválidos");
@@ -55,16 +56,28 @@ int main(int argc, char *argv[]) {
             }
 
             if(strcmp(vetorParsen[0],"exit") == 0){
-                exit(0);
+                break;
 
             }else if(strcmp(vetorParsen[0], "task") == 0){
 
-                int i = 1;
+                if (qtdArgs < 3){
+                    fprintf(stderr, "ERRO: uso: task nome programa [args...]\n");
+                    continue;
+                }
 
-                while (vetorParsen[i] != NULL){
-                    strcpy(processos->nome,vetorParsen[0]);
-                    i++;
-                } 
+                strcpy(processos[contadorTasks].nome,vetorParsen[1]);
+
+                int k = 0;
+                for(int j = 2; j < qtdArgs; j++){
+                    strcpy(processos[contadorTasks].vetArgs[k],vetorParsen[j]);
+                    k++;
+               }
+
+                processos[contadorTasks].vetArgs[k] = NULL;
+                processos[contadorTasks].quantidadeArgs = k;
+
+                contadorTasks++;
+
                 
             }else if(strcmp(vetorParsen[0],"run") == 0){
 
