@@ -84,38 +84,98 @@ int main(int argc, char *argv[]) {
                 
             }else if(strcmp(vetorParsen[0],"run") == 0){
 
-                char *nomeTask = vetorParsen[2];
+                if(qtdArgs < 3){
+                    fprintf(stderr,"ERRO: run <modo> <tarefa...>\n");
+                    continue;
+                }
 
-                int indice = -1;
 
-                for(int i = 0;i < contadorTasks; i++){
-                    if(strcmp(processos[i].nome,nomeTask) == 0){
-                        indice = i;
+                if(strcmp(vetorParsen[1],"sequential") == 0){
+
+                    for(int i = 2; vetorParsen[i] != NULL; i++){
+
+                        char *nomeTask = vetorParsen[i];
+                        int indice = -1;
+
+                        for(int j = 0;j < contadorTasks; j++){
+        
+                            if(strcmp(processos[j].nome,nomeTask) == 0){
+                                indice = j;
+                            }
+                        }
+                        
+                        if(indice == -1){
+                            fprintf(stderr, "ERRO: tarefa não '%s' nao encontrada\n", nomeTask);
+                            continue;
+                        }
+
+                        pid_t pid = fork();
+        
+                        if(pid < 0){
+                            fprintf(stderr,"ERRO: o fork falhou\n");
+                            continue;
+
+                        }else if(pid == 0){
+                            execvp(processos[indice].vetArgs[0], processos[indice].vetArgs);
+                            fprintf(stderr,"O execvp falhou\n");
+                            perror("execvp: \n");
+                            exit(1);
+                        }else{
+                            int status;
+                            waitpid(pid,&status,0);
+                        } 
                     }
+
+                } else if(strcmp(vetorParsen[1],"parallel") == 0){
+
+                    pid_t listaPids[MAX_VETOR];
+                    int qtdPids = 0;
+
+                    for(int i = 2; vetorParsen[i] != NULL; i++){
+
+                        char *nomeTask = vetorParsen[i];
+                        int indice = -1;
+
+                        for(int j = 0; j < contadorTasks; j++){
+        
+                            if(strcmp(processos[j].nome,nomeTask) == 0){
+                                indice = j;
+                            }
+                        }
+                        
+                        if(indice == -1){
+
+                            fprintf(stderr, "ERRO: tarefa não '%s' nao encontrada\n", nomeTask);
+                            continue;
+                        }
+
+                        pid_t pid = fork();
+        
+                        if(pid < 0){
+
+                            fprintf(stderr,"ERRO: o fork falhou\n");
+                            continue;
+                        }else if(pid == 0){
+
+                            execvp(processos[indice].vetArgs[0], processos[indice].vetArgs);
+                            fprintf(stderr,"O execvp falhou\n");
+                            perror("execvp: \n");
+                            exit(1);
+                        }else{
+                            
+                            listaPids[qtdPids] = pid;
+                            qtdPids++;
+                        } 
+                    }
+
+                    for(int i = 0; i < qtdPids; i++){
+
+                        int status;
+                        waitpid(listaPids[i],&status,0);
+                    }
+
+
                 }
-
-                if(indice == - 1){
-                    fprintf(stderr, "ERRO: tarefa não '%s' nao encontrada\n", nomeTask);
-                    continue;
-                }
-
-                pid_t pid = fork();
-
-                if(pid < 0){
-                    fprintf(stderr,"ERRO: o fork falhou\n");
-                    continue;
-                }else if(pid == 0){
-                    execvp(processos[indice].vetArgs[0], processos[indice].vetArgs);
-                    fprintf(stderr,"O execvp falhou\n");
-                    perror("execvp: \n");
-                    exit(1);
-                }else{
-                    int status;
-                    waitpid(pid,&status,0);
-                }
-
-
-
 
             }else if(strcmp(vetorParsen[0], "input") == 0){
 
