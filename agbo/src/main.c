@@ -1,6 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/types.h>
+#include <unistd.h>
+#include <sys/wait.h>
 
 #define MAX_VETOR 50
 //nome 
@@ -69,7 +72,7 @@ int main(int argc, char *argv[]) {
 
                 int k = 0;
                 for(int j = 2; j < qtdArgs; j++){
-                    strcpy(processos[contadorTasks].vetArgs[k],vetorParsen[j]);
+                    processos[contadorTasks].vetArgs[k] = strdup(vetorParsen[j]);
                     k++;
                }
 
@@ -80,6 +83,39 @@ int main(int argc, char *argv[]) {
 
                 
             }else if(strcmp(vetorParsen[0],"run") == 0){
+
+                char *nomeTask = vetorParsen[2];
+
+                int indice = -1;
+
+                for(int i = 0;i < contadorTasks; i++){
+                    if(strcmp(processos[i].nome,nomeTask) == 0){
+                        indice = i;
+                    }
+                }
+
+                if(indice == - 1){
+                    fprintf(stderr, "ERRO: tarefa não '%s' nao encontrada\n", nomeTask);
+                    continue;
+                }
+
+                pid_t pid = fork();
+
+                if(pid < 0){
+                    fprintf(stderr,"ERRO: o fork falhou\n");
+                    continue;
+                }else if(pid == 0){
+                    execvp(processos[indice].vetArgs[0], processos[indice].vetArgs);
+                    fprintf(stderr,"O execvp falhou\n");
+                    perror("execvp: \n");
+                    exit(1);
+                }else{
+                    int status;
+                    waitpid(pid,&status,0);
+                }
+
+
+
 
             }else if(strcmp(vetorParsen[0], "input") == 0){
 
@@ -92,7 +128,7 @@ int main(int argc, char *argv[]) {
             }else if(strcmp(vetorParsen[0], "start") == 0){
                 
             }else{
-                printf("ERRO: comando não encontrado");
+                printf("ERRO: comando não encontrado \n");
             }
 
         }
