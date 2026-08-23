@@ -264,7 +264,7 @@ int main(int argc, char *argv[]) {
 
                     for(int i = 0; i < qtdPipes; i++){
                         if(pipe(pipes[i]) == -1){
-                            fprintf(stderr,"ERRO: erro no pipe!");
+                            fprintf(stderr,"ERRO: erro no pipe!\n");
                             perror("pipe: ");
                             exit(1);
                         }
@@ -342,7 +342,7 @@ int main(int argc, char *argv[]) {
                     }
                     
                 }else {
-                    fprintf(stderr,"ERRO: <run> <modo> <tarefas...>");
+                    fprintf(stderr,"ERRO: <run> <modo> <tarefas...>\n");
                 }
 
             } else if(strcmp(vetorParsen[0], "input") == 0){
@@ -365,7 +365,7 @@ int main(int argc, char *argv[]) {
                 }
 
                 if(indice == -1){
-                    fprintf(stderr,"ERRO: tarefa não encontrada");
+                    fprintf(stderr,"ERRO: tarefa não encontrada\n");
                     continue;
                 }
 
@@ -393,7 +393,7 @@ int main(int argc, char *argv[]) {
                 }
 
                 if(indice == -1){
-                    fprintf(stderr,"ERRO: tarefa não encontrada");
+                    fprintf(stderr,"ERRO: tarefa não encontrada\n");
                     continue;
                 }
 
@@ -422,7 +422,7 @@ int main(int argc, char *argv[]) {
                 }
 
                 if(indice == -1){
-                    fprintf(stderr,"ERRO: tarefa não encontrada");
+                    fprintf(stderr,"ERRO: tarefa não encontrada\n");
                     continue;
                 }
 
@@ -430,6 +430,20 @@ int main(int argc, char *argv[]) {
                 processos[indice].modo = 1;
                 
             }else if(strcmp(vetorParsen[0], "workdir") == 0){
+
+                if(qtdArgs < 2){
+                    fprintf(stderr,"ERRO: <workdir> <novo diretorio>\n");
+                    continue;
+                }
+
+                int resultado = chdir(vetorParsen[1]);
+
+                if(resultado < 0){
+                    fprintf(stderr,"ERRO: Diretorio nao encontrado\n");
+                    perror("chdir");
+                    continue;
+                }
+
                 
             }else if(strcmp(vetorParsen[0], "start") == 0){
                 

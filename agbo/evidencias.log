@@ -11,3 +11,34 @@ processfLow> exit
 [?2004lexit
 
 Script done on 2026-08-23 11:16:15-03:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-08-23 14:15:02-03:00 [TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="156" LINES="14"]
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ make
+[?2004lgcc src/main.c -o processflow
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ makeexit./processflow
+[?2004lprocessfLow> task listarAtual /bin/ls
+processfLow> run sequential listarAtual
+Makefile   Testes	   processflow
+README.md  evidencias.log  src
+processfLow> workdir /tmp
+processfLow> run sequential listarAtual
+mcp-ZT4JX4
+mcp-chZUP9
+mcp-vMuLEe
+mcp-wJ51by
+node-compile-cache
+remote-wsl-loc.txt
+snap-private-tmp
+systemd-private-bf0ad2fd34474539b33bcff71ec7e564-polkit.service-x1aS6S
+systemd-private-bf0ad2fd34474539b33bcff71ec7e564-systemd-logind.service-G88ypz
+systemd-private-bf0ad2fd34474539b33bcff71ec7e564-systemd-resolved.service-YTaZre
+systemd-private-bf0ad2fd34474539b33bcff71ec7e564-systemd-timesyncd.service-dlcrBe
+systemd-private-bf0ad2fd34474539b33bcff71ec7e564-wsl-pro.service-XabyRN
+vscode-distro-env.3VmmMe
+processfLow> workdir /pasta/que/nao/existe
+ERRO: Diretorio nao encontrado
+chdir: No such file or directory
+processfLow> exit
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ ei[Kxit
+[?2004lexit
+
+Script done on 2026-08-23 14:16:09-03:00 [COMMAND_EXIT_CODE="0"]
