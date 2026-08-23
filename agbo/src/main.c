@@ -21,6 +21,13 @@ typedef struct processos{
 
 }processos;
 
+typedef struct job{
+    int jobID;
+    pid_t pid;
+    char nome[50];
+    int status;
+}job;
+
 
 int parse_entrada(char *entrada, char *vetorParsen[]){
 
@@ -41,6 +48,9 @@ int main(int argc, char *argv[]) {
 
     processos processos[100];
     int contadorTasks = 0;
+
+    job jobs[MAX_VETOR];
+    int contadorJobs = 0;
 
     if(argc > 2){
         printf("Erro! Número de argumentos inválidos");
@@ -429,6 +439,7 @@ int main(int argc, char *argv[]) {
                 processos[indice].arquivoSaida = strdup(vetorParsen[2]);
                 processos[indice].modo = 1;
                 
+
             }else if(strcmp(vetorParsen[0], "workdir") == 0){
 
                 if(qtdArgs < 2){
@@ -446,9 +457,81 @@ int main(int argc, char *argv[]) {
 
                 
             }else if(strcmp(vetorParsen[0], "start") == 0){
+
+                if(qtdArgs < 2){
+                    fprintf(stderr,"ERRO: <start> <task>");
+                    continue;
+                }
+
+                char *nomeTask = vetorParsen[1];
+                int indice = -1;
+
+                for(int j = 0; j < contadorTasks; j++){
+                    if(strcmp(processos[j].nome,nomeTask) == 0){
+                        indice = j;
+                    }
+                }
+                        
+                if(indice == -1){
+                    fprintf(stderr, "ERRO: tarefa não '%s' nao encontrada\n", nomeTask);
+                    continue;
+                }
+
+                pid_t pid = fork();
+
+                if(pid < 0){
+                    fprintf(stderr,"ERRO: o fork falhou\n");
+                    continue;
+
+                }else if(pid == 0){
+                    execvp(processos[indice].vetArgs[0], processos[indice].vetArgs);
+                    fprintf(stderr,"O execvp falhou\n");
+                    perror("execvp: \n");
+                    exit(1);
+
+                }else{
+                    strcpy(jobs[contadorJobs].nome, nomeTask);
+                    jobs[contadorJobs].jobID = contadorJobs + 1 ;
+                    jobs[contadorJobs].pid = pid;
+                    jobs[contadorJobs].status = 0;
+                    printf("[%d] %d\n",jobs[contadorJobs].jobID,jobs[contadorJobs].pid);
+                    contadorJobs++;
+
+                }   
+
+
+            }else if(strcmp(vetorParsen[0], "jobs") == 0){
+                for(int i = 0; i < contadorJobs; i++){
+                    printf("[%d] %d %s %d\n",jobs[i].jobID,jobs[i].pid,jobs[i].nome,jobs[i].status);
+                }
+
+            }else if(strcmp(vetorParsen[0], "wait") == 0){
+
+                if(qtdArgs < 2){
+                    fprintf(stderr,"ERRO: <wait> <pid>\n");
+                    continue;
+                }
+
+                int jobID = atoi(vetorParsen[1]);
+                int indice = -1;
+
+                for(int i = 0; i< contadorJobs; i++){
+                    if(jobs[i].jobID == jobID){
+                        indice = i;
+                    }
+                }
+
+                if(indice == -1){
+                    fprintf(stderr,"ERRO: jobID nao encontrado\n");
+                    continue;
+                }
                 
+                int status;
+                waitpid(jobs[indice].pid,&status,0);
+
             }else{
                 printf("ERRO: comando não encontrado \n");
+                continue;
             }
 
         }

@@ -42,3 +42,52 @@ processfLow> exit
 [?2004lexit
 
 Script done on 2026-08-23 14:16:09-03:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-08-23 15:11:25-03:00 [TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="96" LINES="32"]
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ make
+[?2004lgcc src/main.c -o processflow
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ makescript -a evidencias.log[10Pwsl --shutdownsudo lsof +L1sudo lsof +L1[K[8Pdf -hps -p 860[1Pkill[C[C[C[Cps aux | grep script[13Pcd agboscript -a evidencias.logcd agbo[Kscript -a evidencias.log[16Pgit pushcommit -m "Adicionando a parte dos pipes"[A]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ [C[C[C[Cstatus[K
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[1Padd .[1Ppushcommit -m "adicionando a parte de workdir"[A]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ [C[C[C[Cstatus[K
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[1Padd .[5Pexit./processflowmake[K./processflow
+[?2004lprocessfLow> task esperar /bin/sleep 5
+processfLow> start esperando
+ERRO: tarefa não 'esperando' nao encontrada
+processfLow> start esperar
+[1] 129379
+processfLow> exit
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ exit
+[?2004lexit
+
+Script done on 2026-08-23 15:12:31-03:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-08-23 15:19:22-03:00 [TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="86" LINES="25"]
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ make
+[?2004lgcc src/main.c -o processflow
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ makeexit./processflow
+[?2004lprocessfLow> task esperar /bin/l sleep 5
+processfLow> start ee sperar
+[1] 131273
+processfLow> jobs
+[1] 131273 esperar 0
+processfLow> exit
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ exit
+[?2004lexit
+
+Script done on 2026-08-23 15:20:11-03:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-08-23 17:08:34-03:00 [TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="86" LINES="33"]
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ make
+[?2004lgcc src/main.c -o processflow
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ makeexit./processflow
+[?2004lprocessfLow> task esperar /bin/sleep 5
+processfLow> start esperar
+[1] 136413
+processfLow> wait1  1
+processfLow> wait 1
+processfLow> wait1    999
+ERRO: jobID nao encontradoprocessfLow> task esperar2 1 /bin/sleep 20
+processfLow> start esperar1
+[2] 136983
+processfLow> wait 2
+processfLow> exit
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ exit
+[?2004lexit
+
+Script done on 2026-08-23 17:11:29-03:00 [COMMAND_EXIT_CODE="0"]
