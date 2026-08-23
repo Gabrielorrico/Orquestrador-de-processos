@@ -1,0 +1,13 @@
+Script started on 2026-08-23 11:15:19-03:00 [TERM="xterm-256color" TTY="/dev/pts/8" COLUMNS="86" LINES="33"]
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ [7mmake [27mmake 
+[?2004lgcc src/main.c -o processflow
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ [7m./processflow[27m./processflow
+[?2004lprocessfLow> task listar /bin/ls
+processfLow> task contar /usr/bin/wc -l
+processfLow> run pipe listar contar
+6
+processfLow> exit
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$  exit
+[?2004lexit
+
+Script done on 2026-08-23 11:16:15-03:00 [COMMAND_EXIT_CODE="0"]

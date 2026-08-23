@@ -122,6 +122,7 @@ int main(int argc, char *argv[]) {
                             fprintf(stderr,"ERRO: o fork falhou\n");
                             continue;
 
+
                         }else if(pid == 0){
                             if(processos[indice].arquivoEntrada != NULL){
                                 int fd = -1;
@@ -133,7 +134,6 @@ int main(int argc, char *argv[]) {
                                 }
                                 dup2(fd,0);
                                 close(fd);
-                            
                             }
 
                             if(processos[indice].arquivoSaida != NULL){
@@ -176,19 +176,16 @@ int main(int argc, char *argv[]) {
                     int qtdPids = 0;
 
                     for(int i = 2; vetorParsen[i] != NULL; i++){
-
                         char *nomeTask = vetorParsen[i];
                         int indice = -1;
 
                         for(int j = 0; j < contadorTasks; j++){
-        
                             if(strcmp(processos[j].nome,nomeTask) == 0){
                                 indice = j;
                             }
                         }
                         
                         if(indice == -1){
-
                             fprintf(stderr, "ERRO: tarefa não '%s' nao encontrada\n", nomeTask);
                             continue;
                         }
@@ -196,15 +193,46 @@ int main(int argc, char *argv[]) {
                         pid_t pid = fork();
         
                         if(pid < 0){
-
                             fprintf(stderr,"ERRO: o fork falhou\n");
                             continue;
+
+
                         }else if(pid == 0){
                             if(processos[indice].arquivoEntrada != NULL){
-
+                                int fd = -1;
+                                fd = open(processos[indice].arquivoEntrada,O_RDONLY);
+                                if(fd < 0){
+                                    fprintf(stderr,"ERRO: open(); deu erro\n");
+                                    perror("open: ");
+                                    exit(1);
+                                }
+                                dup2(fd,0);
+                                close(fd);
                             }
 
+
                             if(processos[indice].arquivoSaida != NULL){
+                                if(processos[indice].modo == 1){
+                                    int fd = -1;
+                                    fd = open(processos[indice].arquivoSaida,O_WRONLY | O_CREAT | O_APPEND, 0644);
+                                    if(fd < 0){
+                                        fprintf(stderr,"ERRO: open(); deu erro\n");
+                                        perror("open: ");
+                                        exit(1);
+                                    }
+                                    dup2(fd,1);
+                                    close(fd);
+                                }else{
+                                    int fd;
+                                    fd = open(processos[indice].arquivoSaida,O_WRONLY | O_CREAT | O_TRUNC, 0644);
+                                    if(fd < 0){
+                                        fprintf(stderr,"ERRO: open(); deu erro\n");
+                                        perror("open: ");
+                                        exit(1);
+                                    }
+                                    dup2(fd,1);
+                                    close(fd);
+                                }
                                 
                             }
 
@@ -213,7 +241,6 @@ int main(int argc, char *argv[]) {
                             perror("execvp: \n");
                             exit(1);
                         }else{
-                            
                             listaPids[qtdPids] = pid;
                             qtdPids++;
                         } 
@@ -226,6 +253,96 @@ int main(int argc, char *argv[]) {
                     }
 
 
+                }else if(strcmp(vetorParsen[1],"pipe") == 0){
+
+
+                    pid_t listaPids[MAX_VETOR];
+                    int qtdPids = 0;
+
+                    int qtdPipes = qtdArgs - 3;
+                    int pipes[MAX_VETOR][2];
+
+                    for(int i = 0; i < qtdPipes; i++){
+                        if(pipe(pipes[i]) == -1){
+                            fprintf(stderr,"ERRO: erro no pipe!");
+                            perror("pipe: ");
+                            exit(1);
+                        }
+
+                    }
+
+                    for(int i = 2; vetorParsen[i] != NULL; i++){
+                        char *nomeTask = vetorParsen[i];
+                        int indice = -1;
+                        int primeiraTask = 0;
+                        int ultimaTask = 0;
+                        
+                        if(i == 2){
+                            primeiraTask = 1;
+                        }
+                        if(vetorParsen[i+1] == NULL){
+                            ultimaTask = 1;
+                        }
+
+
+                        for(int j = 0; j < contadorTasks; j++){
+                            if(strcmp(processos[j].nome,nomeTask) == 0){
+                                indice = j;
+                            }
+                        }
+                        
+                        if(indice == -1){
+                            fprintf(stderr, "ERRO: tarefa não '%s' nao encontrada\n", nomeTask);
+                            continue;
+                        }
+
+                        pid_t pid = fork();
+        
+                        if(pid < 0){
+                            fprintf(stderr,"ERRO: o fork falhou\n");
+                            continue;
+
+
+                        }else if(pid == 0){
+
+                            if(primeiraTask == 0){
+                                dup2(pipes[i-3][0],0);
+
+                            }
+                            if(ultimaTask == 0){
+                                dup2(pipes[i-2][1],1);
+
+                            }
+
+                            for(int k = 0; k < qtdPipes; k++){
+                                close(pipes[k][0]);
+                                close(pipes[k][1]);
+                            }
+
+                            execvp(processos[indice].vetArgs[0], processos[indice].vetArgs);
+                            fprintf(stderr,"O execvp falhou\n");
+                            perror("execvp: \n");
+                            exit(1);
+                        }else{
+                            listaPids[qtdPids] = pid;
+                            qtdPids++;
+                        } 
+                    }
+
+                    for(int k = 0; k < qtdPipes; k++){
+                        close(pipes[k][0]);
+                        close(pipes[k][1]);
+                    }
+
+                    for(int i = 0; i < qtdPids; i++){
+
+                        int status;
+                        waitpid(listaPids[i],&status,0);
+                        
+                    }
+                    
+                }else {
+                    fprintf(stderr,"ERRO: <run> <modo> <tarefas...>");
                 }
 
             } else if(strcmp(vetorParsen[0], "input") == 0){
