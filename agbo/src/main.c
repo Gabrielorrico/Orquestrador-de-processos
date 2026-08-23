@@ -4,6 +4,7 @@
 #include <sys/types.h>
 #include <unistd.h>
 #include <sys/wait.h>
+#include <fcntl.h>
 
 #define MAX_VETOR 50
 //nome 
@@ -14,6 +15,9 @@ typedef struct processos{
     char nome[50];
     char *vetArgs[50];
     int  quantidadeArgs;
+    char *arquivoEntrada;
+    char *arquivoSaida;
+    int modo;
 
 }processos;
 
@@ -78,6 +82,9 @@ int main(int argc, char *argv[]) {
 
                 processos[contadorTasks].vetArgs[k] = NULL;
                 processos[contadorTasks].quantidadeArgs = k;
+                processos[contadorTasks].arquivoEntrada = NULL;
+                processos[contadorTasks].arquivoSaida = NULL;
+                processos[contadorTasks].modo = 0;
 
                 contadorTasks++;
 
@@ -116,6 +123,43 @@ int main(int argc, char *argv[]) {
                             continue;
 
                         }else if(pid == 0){
+                            if(processos[indice].arquivoEntrada != NULL){
+                                int fd = -1;
+                                fd = open(processos[indice].arquivoEntrada,O_RDONLY);
+                                if(fd < 0){
+                                    fprintf(stderr,"ERRO: open(); deu erro\n");
+                                    perror("open: ");
+                                    exit(1);
+                                }
+                                dup2(fd,0);
+                                close(fd);
+                            
+                            }
+
+                            if(processos[indice].arquivoSaida != NULL){
+                                if(processos[indice].modo == 1){
+                                    int fd = -1;
+                                    fd = open(processos[indice].arquivoSaida,O_WRONLY | O_CREAT | O_APPEND, 0644);
+                                    if(fd < 0){
+                                        fprintf(stderr,"ERRO: open(); deu erro\n");
+                                        perror("open: ");
+                                        exit(1);
+                                    }
+                                    dup2(fd,1);
+                                    close(fd);
+                                }else{
+                                    int fd;
+                                    fd = open(processos[indice].arquivoSaida,O_WRONLY | O_CREAT | O_TRUNC, 0644);
+                                    if(fd < 0){
+                                        fprintf(stderr,"ERRO: open(); deu erro\n");
+                                        perror("open: ");
+                                        exit(1);
+                                    }
+                                    dup2(fd,1);
+                                    close(fd);
+                                }
+                                
+                            }
                             execvp(processos[indice].vetArgs[0], processos[indice].vetArgs);
                             fprintf(stderr,"O execvp falhou\n");
                             perror("execvp: \n");
@@ -156,6 +200,13 @@ int main(int argc, char *argv[]) {
                             fprintf(stderr,"ERRO: o fork falhou\n");
                             continue;
                         }else if(pid == 0){
+                            if(processos[indice].arquivoEntrada != NULL){
+
+                            }
+
+                            if(processos[indice].arquivoSaida != NULL){
+                                
+                            }
 
                             execvp(processos[indice].vetArgs[0], processos[indice].vetArgs);
                             fprintf(stderr,"O execvp falhou\n");
@@ -177,11 +228,89 @@ int main(int argc, char *argv[]) {
 
                 }
 
-            }else if(strcmp(vetorParsen[0], "input") == 0){
+            } else if(strcmp(vetorParsen[0], "input") == 0){
+
+                // input <tarefa> <arquivo>
+                if(qtdArgs < 3){
+                    fprintf(stderr,"ERRO: <input> <nome da task> <nome do arquivo> \n");
+                    continue;
+                }
+
+                char *nomeTask = vetorParsen[1];
+                int indice = -1;
+
+
+
+                for(int j = 0;j < contadorTasks; j++){
+                    if(strcmp(processos[j].nome,nomeTask) == 0){
+                                indice = j;
+                    }
+                }
+
+                if(indice == -1){
+                    fprintf(stderr,"ERRO: tarefa não encontrada");
+                    continue;
+                }
+
+                processos[indice].arquivoEntrada = strdup(vetorParsen[2]);
+
 
             }else if(strcmp(vetorParsen[0], "output") == 0){
 
+                
+                // input <tarefa> <arquivo>
+                if(qtdArgs < 3){
+                    fprintf(stderr,"ERRO: <input> <nome da task> <nome do arquivo> \n");
+                    continue;
+                }
+
+                char *nomeTask = vetorParsen[1];
+                int indice = -1;
+
+
+
+                for(int j = 0;j < contadorTasks; j++){
+                    if(strcmp(processos[j].nome,nomeTask) == 0){
+                                indice = j;
+                    }
+                }
+
+                if(indice == -1){
+                    fprintf(stderr,"ERRO: tarefa não encontrada");
+                    continue;
+                }
+
+                processos[indice].arquivoSaida = strdup(vetorParsen[2]);
+                processos[indice].modo = 0;
+
+
+
             }else if(strcmp(vetorParsen[0], "append") == 0){
+
+                // input <tarefa> <arquivo>
+                if(qtdArgs < 3){
+                    fprintf(stderr,"ERRO: <input> <nome da task> <nome do arquivo> \n");
+                    continue;
+                }
+
+                char *nomeTask = vetorParsen[1];
+                int indice = -1;
+
+
+
+                for(int j = 0;j < contadorTasks; j++){
+                    if(strcmp(processos[j].nome,nomeTask) == 0){
+                                indice = j;
+                    }
+                }
+
+                if(indice == -1){
+                    fprintf(stderr,"ERRO: tarefa não encontrada");
+                    continue;
+                }
+
+                processos[indice].arquivoSaida = strdup(vetorParsen[2]);
+                processos[indice].modo = 1;
                 
             }else if(strcmp(vetorParsen[0], "workdir") == 0){
                 
