@@ -59,7 +59,7 @@ int main(int argc, char *argv[]) {
 
     }else{
         //INTERATIVO (Codar na hora)
-        char entrada[50];
+        char entrada[256];
         while (1){
             printf("processfLow> ");
             fgets(entrada,sizeof(entrada),stdin);
@@ -101,7 +101,7 @@ int main(int argc, char *argv[]) {
                 
             }else if(strcmp(vetorParsen[0],"run") == 0){
 
-                if(qtdArgs < 3){
+                if(qtdArgs < 2){
                     fprintf(stderr,"ERRO: run <modo> <tarefa...>\n");
                     continue;
                 }
@@ -171,7 +171,7 @@ int main(int argc, char *argv[]) {
                                 
                             }
                             execvp(processos[indice].vetArgs[0], processos[indice].vetArgs);
-                            fprintf(stderr,"O execvp falhou\n");
+                            fprintf(stderr,"ERRO: O execvp falhou\n");
                             perror("execvp: \n");
                             exit(1);
                         }else{
@@ -352,7 +352,73 @@ int main(int argc, char *argv[]) {
                     }
                     
                 }else {
-                    fprintf(stderr,"ERRO: <run> <modo> <tarefas...>\n");
+                    //run task
+                    char *nomeTask = vetorParsen[1];
+                    int indice = -1;
+
+                    for(int j = 0;j < contadorTasks; j++){
+        
+                        if(strcmp(processos[j].nome,nomeTask) == 0){
+                                indice = j;
+                        }
+                    }
+                        
+                    if(indice == -1){
+                        fprintf(stderr, "ERRO: tarefa não '%s' nao encontrada\n", nomeTask);
+                        continue;
+                    }
+
+                    pid_t pid = fork();
+
+                    if(pid < 0){
+                        fprintf(stderr,"ERRO: o fork falhou\n");
+                        continue;
+
+                    }else if(pid == 0){
+                        if(processos[indice].arquivoEntrada != NULL){
+                            int fd = -1;
+                            fd = open(processos[indice].arquivoEntrada,O_RDONLY);
+                            if(fd < 0){
+                                fprintf(stderr,"ERRO: open(); deu erro\n");
+                                perror("open: ");
+                                exit(1);
+                            }
+                            dup2(fd,0);
+                            close(fd);
+                        }
+
+                        if(processos[indice].arquivoSaida != NULL){
+                            if(processos[indice].modo == 1){
+                                int fd = -1;
+                                fd = open(processos[indice].arquivoSaida,O_WRONLY | O_CREAT | O_APPEND,0644);
+                                if(fd < 0){
+                                fprintf(stderr,"ERRO: open(); deu erro\n");
+                                perror("open: ");
+                                exit(1);
+                                }
+                                dup2(fd,1);
+                                close(fd);
+                            }else{
+                                int fd = -1;
+                                fd = open(processos[indice].arquivoSaida,O_WRONLY | O_CREAT | O_TRUNC, 0644);
+                                if(fd < 0){
+                                    fprintf(stderr,"ERRO: open(); deu erro\n");
+                                    perror("open: ");
+                                    exit(1);
+                                }
+                                dup2(fd,1);
+                                close(fd);
+                            }
+                        }
+                        execvp(processos[indice].vetArgs[0],processos[indice].vetArgs);
+                        fprintf(stderr,"ERRO: O execvp falhou\n");
+                        perror("execvp: \n");
+                        exit(1);
+                    }else{
+                        int status;
+                        waitpid(pid,&status,0);
+                    }
+
                 }
 
             } else if(strcmp(vetorParsen[0], "input") == 0){

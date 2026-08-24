@@ -91,3 +91,105 @@ processfLow> exit
 [?2004lexit
 
 Script done on 2026-08-23 17:11:29-03:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-08-24 12:26:11-03:00 [TERM="xterm-256color" TTY="/dev/pts/2" COLUMNS="162" LINES="26"]
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ make
+[?2004lgcc src/main.c -o processflow
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ makeexitmakecd agbo[3Pexitcd agbo./processflow
+[?2004lprocessfLow> tas listar . /   /bin/ls -l
+ERRO: comando não encontrado 
+processfLow> task listar /bin/ls -l
+processfLow> run listar
+ERRO: run <modo> <tarefa...>
+processfLow> ei xit
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ exit
+[?2004lexit
+
+Script done on 2026-08-24 12:27:52-03:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-08-24 15:03:47-03:00 [TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="185" LINES="14"]
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ make
+[?2004lgcc src/main.c -o processflow
+[01m[Ksrc/main.c:[m[K In function ‘[01m[Kmain[m[K’:
+[01m[Ksrc/main.c:380:55:[m[K [01;31m[Kerror: [m[Krequest for member ‘[01m[KarquivoEntrada[m[K’ in something not a structure or union
+  380 |                             fd = open(processos[indice[01;31m[K.[m[KarquivoEntrada,O_RDONLY]);
+      |                                                       [01;31m[K^[m[K
+[01m[Ksrc/main.c:380:48:[m[K [01;31m[Kerror: [m[Kincompatible type for argument 1 of ‘[01m[Kopen[m[K’
+  380 |                             fd = open([01;31m[Kprocessos[indice.arquivoEntrada,O_RDONLY][m[K);
+      |                                       [01;31m[K~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+      |                                                [01;31m[K|[m[K
+      |                                                [01;31m[Kprocessos[m[K
+In file included from [01m[Ksrc/main.c:7[m[K:
+[01m[K/usr/include/fcntl.h:209:30:[m[K [01;36m[Knote: [m[Kexpected ‘[01m[Kconst char *[m[K’ but argument is of type ‘[01m[Kprocessos[m[K’
+  209 | extern int open ([01;36m[Kconst char *__file[m[K, int __oflag, ...) __nonnull ((1));
+      |                  [01;36m[K~~~~~~~~~~~~^~~~~~[m[K
+[01m[Ksrc/main.c:380:34:[m[K [01;31m[Kerror: [m[Ktoo few arguments to function ‘[01m[Kopen[m[K’
+  380 |                             fd = [01;31m[Kopen[m[K(processos[indice.arquivoEntrada,O_RDONLY]);
+      |                                  [01;31m[K^~~~[m[K
+[01m[K/usr/include/fcntl.h:209:12:[m[K [01;36m[Knote: [m[Kdeclared here
+  209 | extern int [01;36m[Kopen[m[K (const char *__file, int __oflag, ...) __nonnull ((1));
+      |            [01;36m[K^~~~[m[K
+[01m[Ksrc/main.c:386:29:[m[K [01;31m[Kerror: [m[Ktoo many arguments to function ‘[01m[Kdup[m[K’
+  386 |                             [01;31m[Kdup[m[K(fd,0);
+      |                             [01;31m[K^~~[m[K
+In file included from [01m[Ksrc/main.c:5[m[K:
+[01m[K/usr/include/unistd.h:552:12:[m[K [01;36m[Knote: [m[Kdeclared here
+  552 | extern int [01;36m[Kdup[m[K (int __fd) __THROW __wur;
+      |            [01;36m[K^~~[m[K
+[01m[Ksrc/main.c:399:33:[m[K [01;31m[Kerror: [m[Ktoo many arguments to function ‘[01m[Kdup[m[K’
+  399 |                                 [01;31m[Kdup[m[K(fd,1);
+      |                                 [01;31m[K^~~[m[K
+[01m[K/usr/include/unistd.h:552:12:[m[K [01;36m[Knote: [m[Kdeclared here
+  552 | extern int [01;36m[Kdup[m[K (int __fd) __THROW __wur;
+      |            [01;36m[K^~~[m[K
+make: *** [Makefile:10: processflow] Error 1
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ make
+[?2004lgcc src/main.c -o processflow
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ makescript -a evidencias.logcd agbo[K[3Pexit./processflow
+[?2004lprocessfLow> taske  falar /bin/echo olaaaa     ieeee
+processfLow> run t falar
+ERRO: run <modo> <tarefa...>
+processfLow> task listar /bin/ln -l
+processfLow> tas   run listar
+ERRO: run <modo> <tarefa...>
+processfLow> task listar2 /bin/ls -l
+processfLow> run listar2
+ERRO: run <modo> <tarefa...>
+processfLow> run sequential listar listar 2  2 falar
+/bin/ln: invalid option -- 'l'
+Try '/bin/ln --help' for more information.
+total 36
+-rwxrwxrwx 1 gabri gabri   499 Aug 19 11:53 Makefile
+-rwxrwxrwx 1 gabri gabri     0 Aug 18 16:38 README.md
+drwxrwxrwx 1 gabri gabri  4096 Aug 18 16:52 Testes
+-rwxrwxrwx 1 gabri gabri  7950 Aug 24 12:27 evidencias.log
+-rwxrwxrwx 1 gabri gabri 25152 Aug 24 15:05 processflow
+drwxrwxrwx 1 gabri gabri  4096 Aug 23 22:45 src
+oieeee
+processfLow> exit
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ exit
+[?2004lexit
+
+Script done on 2026-08-24 15:08:08-03:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-08-24 15:30:29-03:00 [TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="185" LINES="28"]
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ make
+[?2004lmake: Nothing to be done for 'all'.
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ makeexitmakeexit./processflow
+[?2004lprocessfLow> ts ask listar        falar /bin/echo oieeee
+processfLow> run task falar
+ERRO: tarefa não 'task' nao encontrada
+processfLow> run falar
+oieeee
+processfLow> run falar
+oieeee
+processfLow> in  output falar saida.txt
+processfLow> run falar
+processfLow> run r sequeni tial falar
+processfLow> task gritar /bin/ls
+processfLow> task gritar /bin/ls -l
+processfLow> output gritar             task    grit    outu put gritar saida.txt
+processfLow> run gritar
+processfLow> jobs
+processfLow> exit
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ exit
+[?2004lexit
+
+Script done on 2026-08-24 15:43:09-03:00 [COMMAND_EXIT_CODE="0"]
