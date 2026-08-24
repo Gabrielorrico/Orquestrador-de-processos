@@ -54,16 +54,43 @@ int main(int argc, char *argv[]) {
 
     if(argc > 2){
         printf("Erro! Número de argumentos inválidos");
-    }else if(argc == 2){
-        //WORKFLOW (rodar o meu teste.pf)
 
     }else{
         //INTERATIVO (Codar na hora)
         char entrada[256];
+
+        FILE *arquivo = NULL;
+        if(argv[1] != NULL){
+            arquivo = fopen(argv[1],"r");
+            if(arquivo == NULL){
+                fprintf(stderr,"ERRO: workflowFile não existe ou não pode ser aberto\n");
+                perror("fopen");
+                return 1;
+            }
+        }
+
         while (1){
-            printf("processfLow> ");
-            fgets(entrada,sizeof(entrada),stdin);
-            entrada[strcspn(entrada,"\n")] = '\0';
+
+            if(argv[1] == NULL){
+                printf("processfLow> ");
+                fflush(stdout);
+
+                if(fgets(entrada,sizeof(entrada),stdin) == NULL){
+                    printf("\n");
+                    break;
+                }
+                entrada[strcspn(entrada,"\n")] = '\0';
+                
+            }else{
+                if(fgets(entrada,sizeof(entrada),arquivo) == NULL){
+                    break;
+                }
+                entrada[strcspn(entrada,"\n")] = '\0';
+
+                printf("%s\n",entrada);
+                fflush(stdout);
+
+            }
 
             char *vetorParsen[MAX_VETOR];
             int qtdArgs = parse_entrada(entrada,vetorParsen);

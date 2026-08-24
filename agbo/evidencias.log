@@ -193,3 +193,18 @@ processfLow> exit
 [?2004lexit
 
 Script done on 2026-08-24 15:43:09-03:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-08-24 19:32:41-03:00 [TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="58" LINES="14"]
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ ./processflow teste.pf[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[Kmake
+[?2004lmake: Nothing to be done for 'all'.
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ make./processflow teste.pf
+[?2004ltask listar cat nomes.txt
+task ordenar sort
+task contar wc -l
+run pipe listar ordenar contar
+cat: nomes.txt: No such file or directory
+0
+exit
+[?2004h]0;gabri@alien: /mnt/c/Users/gabri/Orquestrador-de-processos/agbo[01;32mgabri@alien[00m:[01;34m/mnt/c/Users/gabri/Orquestrador-de-processos/agbo[00m$ exit
+[?2004lexit
+
+Script done on 2026-08-24 19:33:29-03:00 [COMMAND_EXIT_CODE="0"]
